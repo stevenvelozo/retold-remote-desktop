@@ -98,6 +98,8 @@ Each job installs the Linux system dependencies where needed, sets up the Rust t
 | `copy-web-app` errors: `retold-remote web-application/ not found` | Build the sibling first: `cd ../retold-remote && npm install && npm run build`. |
 | First `tauri dev` / `tauri build` is extremely slow | Normal -- it compiles all Rust dependencies. Subsequent builds are incremental; CI caches `src-tauri/target`. |
 | Linux build fails on missing `.so` / `webkit2gtk` | Install the system packages listed under Prerequisites. |
+| `Found version mismatched Tauri packages` | Remove every `@tauri-apps/*` package except the CLI from `package.json`. The page does not load them, and Tauri refuses to build when their versions differ from the Rust packages in `src-tauri/Cargo.lock`. |
+| `rustc ... is not supported by the following package` after `cargo update` | Run `CARGO_RESOLVER_INCOMPATIBLE_RUST_VERSIONS=fallback cargo update` in `src-tauri/`. It takes the newest versions that fit the installed Rust. |
 | macOS universal build fails to link | Add the Rust targets: `rustup target add aarch64-apple-darwin x86_64-apple-darwin`. |
 | Native video does nothing on Windows/Linux | Install `mpv` and ensure it is on `PATH`; otherwise playback falls back to the in-browser player. |
 | "Open local folder" reports the server could not start | Ensure `retold-remote` is resolvable -- on `PATH`, or installed so `node -e require('retold-remote/...')` works (see the `server_manager` fallback). |

@@ -23,7 +23,7 @@ cd retold-remote-desktop
 npm install
 ```
 
-This installs the Tauri CLI and the `@tauri-apps/*` JavaScript plugins. The first `tauri dev` or `tauri build` will additionally compile the Rust crate in `src-tauri/`, which can take a few minutes the first time.
+This installs the Tauri CLI. The page needs no other `@tauri-apps/*` package from npm: Tauri gives it its functions as `window.__TAURI__` (`withGlobalTauri` in `tauri.conf.json`). The first `tauri dev` or `tauri build` will additionally compile the Rust crate in `src-tauri/`, which can take a few minutes the first time.
 
 ## 3. Sync the Web App
 
