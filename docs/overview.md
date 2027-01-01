@@ -34,7 +34,7 @@ A thin native shell around an unmodified web app. The browsing experience -- vie
 
 - **macOS** -- universal binary (Apple Silicon + Intel); embedded libmpv is macOS-only.
 - **Windows** -- MSI installer; uses WebView2.
-- **Linux** -- `.deb` and AppImage; uses WebKitGTK.
+- **Linux** -- `.deb` and AppImage; uses WebKitGTK. Needs Ubuntu 24.04, Debian 13, or newer.
 
 Native video playback uses embedded libmpv on macOS (rendering behind a transparent WebView). On Windows and Linux it falls back to launching an external `mpv` process, then to in-browser playback if mpv is not installed.
 

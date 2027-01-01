@@ -64,6 +64,7 @@ Platform notes:
 
 - **macOS** -- embedded libmpv is compiled in (the `tauri-plugin-libmpv` dependency is gated to `cfg(target_os = "macos")` in `Cargo.toml`, and the `macos-libmpv` capability is platform-scoped). The `lib/libmpv-wrapper.dylib` resource ships in the bundle.
 - **Windows / Linux** -- no embedded libmpv; native video uses an external `mpv` process if installed.
+- **Linux** -- the installers run on the system they were built on and on newer ones. CI builds on Ubuntu 24.04, so they need glibc 2.39 or newer: Ubuntu 24.04, Debian 13, or later. Build on an older system to support older ones.
 
 ## 6. Continuous Integration
 
@@ -87,7 +88,7 @@ A matrix builds the native bundles, downloading the `web-assets` artifact first 
 |---|---|---|
 | `macos-latest` | `--target universal-apple-darwin` (+ transparent window) | `aarch64-apple-darwin,x86_64-apple-darwin` |
 | `windows-latest` | `--bundles msi` | (host) |
-| `ubuntu-22.04` | `--bundles deb appimage` | (host) |
+| `ubuntu-24.04` | `--bundles deb appimage` | (host) |
 
 Each job installs the Linux system dependencies where needed, sets up the Rust toolchain (with a `swatinem/rust-cache` on `src-tauri -> target`), runs `npm install`, then builds with `tauri-apps/tauri-action@v0` (`tauriScript: npx tauri`). The resulting `.dmg`, `.app`, `.msi`, `.deb`, and `.AppImage` files are uploaded as per-platform `bundle-<platform>` artifacts.
 
