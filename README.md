@@ -12,7 +12,7 @@ Part of the [Retold](https://github.com/stevenvelozo/retold) application suite.
 
 ## Prerequisites
 
-- **Node.js 20+** and npm -- for the JavaScript toolchain and the Tauri CLI.
+- **Node.js 22.13+** and npm -- for the JavaScript toolchain and the Tauri CLI.
 - **Rust** (stable) and Cargo -- Tauri compiles a native Rust binary. Install via [rustup](https://rustup.rs/).
 - **Platform build dependencies** required by Tauri -- see the [Tauri prerequisites guide](https://v2.tauri.app/start/prerequisites/) (Xcode Command Line Tools on macOS, WebView2 + MSVC build tools on Windows, `libwebkit2gtk` and friends on Linux).
 - **mpv** (optional, recommended) -- for native video playback. `brew install mpv` on macOS, or your platform's package manager.

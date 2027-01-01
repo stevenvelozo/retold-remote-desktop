@@ -4,7 +4,7 @@ This page covers building and packaging `retold-remote-desktop` for macOS, Windo
 
 ## Prerequisites
 
-- **Node.js 20+** and npm
+- **Node.js 22.13+** and npm
 - **Rust** (stable) and Cargo -- install via [rustup](https://rustup.rs/)
 - **Tauri platform dependencies** -- see the [Tauri prerequisites guide](https://v2.tauri.app/start/prerequisites/):
   - **macOS** -- Xcode Command Line Tools (`xcode-select --install`)
